@@ -57,7 +57,9 @@ const speak = (text) => {
   isSpeakingRef.current = true;
   
   // Hindi voice set karne ka sahi tarika
-  utterance.lang = "hi-IN";
+  // utterance.lang = "hi-IN";
+  synth.speak(utterance);
+  
   
   // Voices load hone ka wait karo
   const setVoice = () => {
@@ -75,7 +77,7 @@ const speak = (text) => {
     };
     
     utterance.onerror = (e) => {
-      console.error("Speech error:", e);
+      // console.error("Speech error:", e);
       isSpeakingRef.current = false;
       startRecognition();
     };
